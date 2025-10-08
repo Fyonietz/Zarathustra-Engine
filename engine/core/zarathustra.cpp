@@ -18,7 +18,7 @@ bool initSDL() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
 
   window = SDL_CreateWindow("Zarathustra", SDL_WINDOWPOS_CENTERED,
-                            SDL_WINDOWPOS_CENTERED, 600, 800,
+                            SDL_WINDOWPOS_CENTERED, 800, 600,
                             SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
   if (!window) {
     std::cerr << "Failed Create Window" << SDL_GetError() << std::endl;
