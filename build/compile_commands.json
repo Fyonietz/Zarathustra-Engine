@@ -1,0 +1,8 @@
+[
+{
+  "directory": "/home/fyonietz/Repo/Zarathustra-Engine/build",
+  "command": "/usr/bin/c++  -I/usr/include/SDL2 -I/usr/include/GL  -o CMakeFiles/Zarathustra.dir/engine/core/zarathustra.cpp.o -c /home/fyonietz/Repo/Zarathustra-Engine/engine/core/zarathustra.cpp",
+  "file": "/home/fyonietz/Repo/Zarathustra-Engine/engine/core/zarathustra.cpp",
+  "output": "CMakeFiles/Zarathustra.dir/engine/core/zarathustra.cpp.o"
+}
+]

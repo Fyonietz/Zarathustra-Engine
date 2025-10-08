@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/fyonietz/Repo/Zarathustra-Engine/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

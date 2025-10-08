@@ -1,0 +1,3 @@
+/home/fyonietz/Repo/Zarathustra-Engine/build/CMakeFiles/Zarathustra.dir
+/home/fyonietz/Repo/Zarathustra-Engine/build/CMakeFiles/edit_cache.dir
+/home/fyonietz/Repo/Zarathustra-Engine/build/CMakeFiles/rebuild_cache.dir
