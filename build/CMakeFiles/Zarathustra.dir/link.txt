@@ -1,1 +1,0 @@
-/usr/bin/c++ -Wl,--dependency-file=CMakeFiles/Zarathustra.dir/link.d CMakeFiles/Zarathustra.dir/engine/core/zarathustra.cpp.o -o /home/fyonietz/Repo/Zarathustra-Engine/Zarathustra

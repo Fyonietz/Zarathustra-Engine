@@ -31,13 +31,13 @@ bool initSDL() {
   }
 
   return true;
-} // init SDL;
+} // init SDL
 void cleanUP() {
   if (glContext)
     SDL_GL_DeleteContext(glContext);
   if (window)
     SDL_DestroyWindow(window);
   SDL_Quit();
-} // CleanUP;
+} // CleanUP
 } // namespace core
 } // namespace Zarathustra
