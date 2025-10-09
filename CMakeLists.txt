@@ -21,18 +21,24 @@ include_directories(/usr/include/GL)
 include_directories(
     ${SDL2_INCLUDE_DIRS}
     ${OPENGL_INCLUDE_DIR}
+    ${CMAKE_SOURCE_DIR}/libs/imgui
+    ${CMAKE_SOURCE_DIR}/libs/imgui/backends
     ${CMAKE_SOURCE_DIR}/engine
     ${CMAKE_SOURCE_DIR}/engine/core
     ${CMAKE_SOURCE_DIR}/engine/rendering
 )
 
 # Source files
+file(GLOB_RECURSE IMGUI_SRC "libs/imgui/*.cpp")
+file(GLOB_RECURSE BACKENDS_SRC "libs/imgui/backends/*.cpp")
 file(GLOB_RECURSE CORE_SRC "engine/core/*.cpp")
 file(GLOB_RECURSE RENDER_SRC "engine/rendering/*.cpp")
 
 add_executable(
     ${PROJECT_NAME}
     main.cpp
+    ${IMGUI_SRC}
+    ${BACKENDS_SRC}
     ${CORE_SRC}
     ${RENDER_SRC}
 )
