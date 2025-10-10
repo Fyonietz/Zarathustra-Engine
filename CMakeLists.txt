@@ -26,6 +26,7 @@ include_directories(
     ${CMAKE_SOURCE_DIR}/engine
     ${CMAKE_SOURCE_DIR}/engine/core
     ${CMAKE_SOURCE_DIR}/engine/rendering
+    ${CMAKE_SOURCE_DIR}/engine/gui
 )
 
 # Source files
@@ -33,6 +34,7 @@ file(GLOB_RECURSE IMGUI_SRC "libs/imgui/*.cpp")
 file(GLOB_RECURSE BACKENDS_SRC "libs/imgui/backends/*.cpp")
 file(GLOB_RECURSE CORE_SRC "engine/core/*.cpp")
 file(GLOB_RECURSE RENDER_SRC "engine/rendering/*.cpp")
+file(GLOB_RECURSE GUI_SRC "engine/gui/*.cpp")
 
 add_executable(
     ${PROJECT_NAME}
@@ -41,6 +43,7 @@ add_executable(
     ${BACKENDS_SRC}
     ${CORE_SRC}
     ${RENDER_SRC}
+    ${GUI_SRC}
 )
 
 # Link libraries manually (important!)
