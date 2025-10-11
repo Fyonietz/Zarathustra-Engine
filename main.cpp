@@ -38,15 +38,15 @@ int main() {
 
     z::gui::beginFrame();
 
-    // ⬇️ Your ImGui GUI code here
+    //  Your ImGui GUI code here
     ImGui::Begin("Hello World");
     ImGui::Text("ImGui is working!");
     ImGui::End();
 
-    // ⬇️ Your rendering code here
+    //  Your rendering code here
     z::render::draw();
 
-    // ⬇️ Finalize GUI and render it
+    //  Finalize GUI and render it
     z::gui::endFrame();
 
     SDL_GL_SwapWindow(z::core::window);

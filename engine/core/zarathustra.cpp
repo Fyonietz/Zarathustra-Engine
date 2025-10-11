@@ -16,10 +16,13 @@ bool initSDL() {
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MAJOR_VERSION, 3);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_MINOR_VERSION, 3);
   SDL_GL_SetAttribute(SDL_GL_CONTEXT_PROFILE_MASK, SDL_GL_CONTEXT_PROFILE_CORE);
-
+  SDL_DisplayMode displayMode;
+  SDL_GetCurrentDisplayMode(0, &displayMode);
+  int screenWidth = displayMode.w;
+  int screenHeight = displayMode.h;
   window = SDL_CreateWindow("Zarathustra", SDL_WINDOWPOS_CENTERED,
-                            SDL_WINDOWPOS_CENTERED, 800, 600,
-                            SDL_WINDOW_OPENGL | SDL_WINDOW_SHOWN);
+                            SDL_WINDOWPOS_CENTERED, screenWidth, screenHeight,
+                            SDL_WINDOW_OPENGL | SDL_WINDOW_FULLSCREEN_DESKTOP);
   if (!window) {
     std::cerr << "Failed Create Window" << SDL_GetError() << std::endl;
     return false;
@@ -40,4 +43,10 @@ void cleanUP() {
   SDL_Quit();
 } // CleanUP
 } // namespace core
+namespace ext {
+std::string path;
+std::string name;
+void *handle = nullptr;
+
+} // namespace ext
 } // namespace Zarathustra
