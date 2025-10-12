@@ -24,11 +24,7 @@ void init(viewData &view, SDL_Window *window) {
   SDL_GetWindowSize(window, &view.width, &view.height);
   glViewport(0, 0, view.width, view.height);
 }
-void onResize(viewData &view, int width, int height) {
-  view.width = width;
-  view.height = height;
-  glViewport(0, 0, width, height);
-}
+void onResize(viewData &view, int width, int height) {}
 void Render(viewData &view, SDL_Window *window);
 void cleanup(viewData &view);
 
