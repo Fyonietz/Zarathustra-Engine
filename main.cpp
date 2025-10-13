@@ -1,57 +1,61 @@
-#include "SDL_events.h"
-#include "SDL_video.h"
-#include "engine/core/zarathustra.hpp"
-#include "engine/gui/imgui_layer.hpp"
-#include "engine/rendering/rendering.hpp"
-#include "libs/imgui/backends/imgui_impl_sdl2.h"
+#include "libs/imgui/imgui-SFML.h"
 #include "libs/imgui/imgui.h"
-#include <exception>
+#include <SFML/Graphics/CircleShape.hpp>
+#include <SFML/Graphics/RenderWindow.hpp>
+#include <SFML/System/Clock.hpp>
+#include <SFML/Window/Event.hpp>
 #include <iostream>
 
-namespace z = Zarathustra;
-
 int main() {
-  if (!z::core::initSDL()) {
+  sf::RenderWindow window(sf::VideoMode({640, 480}), "ImGui + SFML = <3");
+  window.setFramerateLimit(60);
+
+  // Initialize with loadDefaultFont = false if you want to load custom fonts
+  if (!ImGui::SFML::Init(window, false)) {
+    std::cerr << "Failed to initialize ImGui-SFML" << std::endl;
     return -1;
   }
 
-  try {
-    z::render::init();
-  } catch (const std::exception &e) {
-    std::cerr << "Render Init Failed: " << e.what() << std::endl;
-    z::core::cleanUP();
+  // Load a custom font (optional)
+  ImGuiIO &io = ImGui::GetIO();
+  // io.Fonts->AddFontFromFileTTF("path/to/font.ttf", 16.0f);
+
+  // If not loading custom font, at least add the default
+  io.Fonts->AddFontDefault();
+
+  // Update font texture after adding fonts
+  if (!ImGui::SFML::UpdateFontTexture()) {
+    std::cerr << "Failed to update font texture" << std::endl;
+    ImGui::SFML::Shutdown();
     return -1;
   }
 
-  z::gui::init(z::core::window, z::core::glContext);
+  sf::CircleShape shape(100.f);
+  shape.setFillColor(sf::Color::Green);
+  sf::Clock deltaClock;
 
-  bool running = true;
-  SDL_Event event;
-
-  while (running) {
-    while (SDL_PollEvent(&event)) {
-      ImGui_ImplSDL2_ProcessEvent(&event);
-      if (event.type == SDL_QUIT) {
-        running = false;
+  while (window.isOpen()) {
+    while (const auto event = window.pollEvent()) {
+      ImGui::SFML::ProcessEvent(window, *event);
+      if (event->is<sf::Event::Closed>()) {
+        window.close();
       }
     }
 
-    z::gui::beginFrame();
+    ImGui::SFML::Update(window, deltaClock.restart());
 
-    //  Your ImGui GUI code here
-    ImGui::Begin("Hello World");
-    ImGui::Text("ImGui is working!");
+    ImGui::ShowDemoWindow();
+
+    ImGui::Begin("Hello, world!");
+    ImGui::Button("Look at this pretty button");
     ImGui::End();
 
-    //  Your rendering code here
-    z::render::draw();
-
-    //  Finalize GUI and render it
-    z::gui::endFrame();
-
-    SDL_GL_SwapWindow(z::core::window);
+    window.clear();
+    window.draw(shape);
+    ImGui::SFML::Render(window);
+    window.display();
   }
 
-  z::gui::shutdown();
-  z::core::cleanUP();
+  ImGui::SFML::Shutdown();
+  return 0;
 }
